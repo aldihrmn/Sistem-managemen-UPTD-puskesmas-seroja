@@ -1,381 +1,403 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Masuk | Puskesmas Seroja</title>
-
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masuk Akun - Puskesmas Seroja</title>
 
     <style>
         * {
+            margin: 0;
+            padding: 0;
             box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
         }
 
         body {
-            margin: 0;
-            font-family: 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+            background: linear-gradient(135deg, #065f46, #047857, #0f766e);
+            overflow-x: hidden;
+            position: relative;
         }
 
-        .page-bg {
-            background:
-                radial-gradient(circle at 0% 0%,
-                    rgba(167,243,208,.18), transparent 30%),
-                radial-gradient(circle at 100% 100%,
-                    rgba(255,255,255,.10), transparent 35%),
-                linear-gradient(135deg,
-                    #065f46 0%,
-                    #047857 45%,
-                    #0f766e 100%);
+        body::before,
+        body::after {
+            content: '';
+            position: fixed;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.07);
+            pointer-events: none;
         }
 
-        .glass-card {
-            background: rgba(255,255,255,.10);
-            border: 1px solid rgba(255,255,255,.18);
-            backdrop-filter: blur(20px);
-            box-shadow: 0 30px 80px rgba(0,0,0,.12);
+        body::before {
+            width: 350px;
+            height: 350px;
+            top: -100px;
+            left: -100px;
         }
 
-        .input-box {
+        body::after {
+            width: 450px;
+            height: 450px;
+            bottom: -180px;
+            right: -150px;
+        }
+
+        .container {
             width: 100%;
-            height: 48px;
-            padding: 0 15px;
-            border-radius: 12px;
-            background: #f8fafc;
-            border: 1px solid #e5e7eb;
-            color: #1f2937;
-            outline: none;
-            transition: .2s ease;
+            max-width: 480px;
+            padding: 38px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 24px;
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+            position: relative;
+            z-index: 1;
         }
 
-        .input-box:focus {
-            border-color: #10b981;
-            box-shadow: 0 0 0 3px rgba(16,185,129,.12);
+        .header {
+            text-align: center;
+            margin-bottom: 28px;
         }
 
-        .btn-submit {
-            background: linear-gradient(135deg,
-                #d1fae5, #ecfdf5);
-            color: #065f46;
-            transition: .2s ease;
-        }
-
-        .btn-submit:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 8px 20px rgba(0,0,0,.12);
-        }
-
-        .logo-image {
+        /* LOGO BULAT */
+        .logo-wrapper {
             width: 108px;
             height: 108px;
-            object-fit: contain;
+            margin: 0 auto 16px;
+            padding: 5px;
             background: white;
+            border: 2px solid rgba(209, 250, 229, 0.9);
             border-radius: 50%;
-            padding: 4px;
-            box-shadow: 0 8px 25px rgba(0,0,0,.12);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .logo {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 50%;
+            display: block;
+        }
+
+        .header h1 {
+            color: white;
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: rgba(255, 255, 255, 0.82);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.95);
+            color: #1f2937;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: #a7f3d0;
+            box-shadow: 0 0 0 3px rgba(167, 243, 208, 0.25);
+        }
+
+        .password-input {
+            padding-right: 65px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            color: #047857;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: white;
+            font-size: 14px;
+            margin-bottom: 20px;
+            cursor: pointer;
+        }
+
+        .remember input {
+            width: 16px;
+            height: 16px;
+            accent-color: #047857;
+            cursor: pointer;
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+            color: #065f46;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 8px;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            background: linear-gradient(135deg, #ecfdf5, #bbf7d0);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 24px;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 14px;
+        }
+
+        .footer a {
+            color: #d1fae5;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        .alert-error {
+            background: rgba(254, 226, 226, 0.95);
+            color: #991b1b;
+            border-radius: 12px;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        .alert-success {
+            background: rgba(209, 250, 229, 0.95);
+            color: #065f46;
+            border-radius: 12px;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        .alert-error ul {
+            padding-left: 18px;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 15px;
+            }
+
+            .container {
+                padding: 28px 22px;
+            }
+
+            .header h1 {
+                font-size: 23px;
+            }
+
+            .logo-wrapper {
+                width: 95px;
+                height: 95px;
+            }
         }
     </style>
 </head>
 
-<body class="text-white">
+<body>
 
-<div class="page-bg min-h-screen relative overflow-hidden">
+<div class="container">
 
-    {{-- ORNAMEN LATAR --}}
-    <div class="absolute -top-32 -right-32
-                w-96 h-96 rounded-full
-                border border-white/10
-                bg-white/[0.03]"></div>
+    {{-- HEADER LOGIN --}}
+    <div class="header">
 
-    <div class="absolute -bottom-40 -left-32
-                w-[420px] h-[420px] rounded-full
-                border border-white/10
-                bg-white/[0.03]"></div>
+        <div class="logo-wrapper">
+            <img
+                src="{{ asset('images/logo-puskesmas-seroja.jpeg') }}"
+                alt="Logo Puskesmas Seroja"
+                class="logo"
+            >
+        </div>
 
-    <div class="absolute top-1/4 left-10
-                w-16 h-16 rounded-2xl
-                bg-white/[0.04] rotate-12"></div>
+        <h1>Masuk Akun</h1>
 
-    <div class="absolute bottom-1/4 right-10
-                w-20 h-20 rounded-3xl
-                bg-white/[0.04] -rotate-12"></div>
+        <p>Sistem Manajemen Penjadwalan Laporan Pegawai</p>
 
+        <p>UPTD Puskesmas Seroja</p>
 
-    {{-- KONTEN UTAMA --}}
-    <div class="relative z-10 min-h-screen
-                flex flex-col items-center justify-center
-                px-5 py-8 sm:px-8">
+    </div>
 
+    {{-- PESAN ERROR --}}
+    @if ($errors->any())
+        <div class="alert-error">
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
 
-        {{-- IDENTITAS PUSKESMAS --}}
-        <div class="text-center mb-7">
+    {{-- PESAN STATUS --}}
+    @if (session('status'))
+        <div class="alert-success">
+            {{ session('status') }}
+        </div>
+    @endif
 
-            <div class="flex justify-center mb-4">
+    @if (session('success'))
+        <div class="alert-success">
+            {{ session('success') }}
+        </div>
+    @endif
 
-                <img
-                    src="{{ asset('images/logo-puskesmas-seroja.jpeg') }}"
-                    alt="Logo Puskesmas Seroja"
-                    class="logo-image">
+    {{-- FORM LOGIN --}}
+    <form action="{{ route('login.attempt') }}" method="POST">
 
-            </div>
+        @csrf
 
-            <h1 class="text-xl sm:text-2xl
-                       font-bold tracking-wide">
+        {{-- EMAIL --}}
+        <div class="form-group">
 
-                Puskesmas Seroja
+            <label for="email">Email</label>
 
-            </h1>
-
-            <p class="text-sm text-white/75 mt-1">
-                UPTD Puskesmas Seroja
-            </p>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                class="form-control"
+                placeholder="Masukkan email"
+                value="{{ old('email') }}"
+                autocomplete="username"
+                required
+                autofocus
+            >
 
         </div>
 
+        {{-- PASSWORD --}}
+        <div class="form-group">
 
-        {{-- CARD LOGIN --}}
-        <div class="glass-card w-full max-w-md
-                    rounded-3xl p-6 sm:p-9">
+            <label for="password">Password</label>
 
+            <div class="input-wrapper">
 
-            {{-- JUDUL --}}
-            <div class="text-center mb-7">
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    class="form-control password-input"
+                    placeholder="Masukkan password"
+                    autocomplete="current-password"
+                    required
+                >
 
-                <h2 class="text-2xl sm:text-3xl
-                           font-bold tracking-tight">
-
-                    Selamat Datang
-
-                </h2>
-
-                <p class="text-sm text-white/75
-                          mt-3 leading-relaxed">
-
-                    Sistem Informasi Manajemen Pegawai
-                    <br class="hidden sm:block">
-                    Puskesmas Seroja
-
-                </p>
-
-            </div>
-
-
-            {{-- MOTIVASI --}}
-            <div class="rounded-2xl
-                        bg-white/[0.07]
-                        border border-white/10
-                        px-4 py-4 mb-7
-                        text-center">
-
-                <p class="text-sm text-white/90
-                          leading-relaxed italic">
-
-                    "Pelayanan yang baik berawal dari
-                    kerja sama, tanggung jawab,
-                    dan kepedulian."
-
-                </p>
-
-                <p class="text-xs text-emerald-100 mt-2">
-                    Bersama melayani masyarakat
-                </p>
-
-            </div>
-
-
-            {{-- STATUS --}}
-            @if (session('status'))
-                <div class="mb-5 rounded-xl
-                            bg-emerald-50
-                            px-4 py-3 text-sm
-                            text-emerald-700">
-
-                    {{ session('status') }}
-
-                </div>
-            @endif
-
-
-            {{-- ERROR --}}
-            @if ($errors->any())
-                <div class="mb-5 rounded-xl
-                            bg-red-50
-                            px-4 py-3 text-sm
-                            text-red-700">
-
-                    <ul class="list-disc pl-5 space-y-1">
-
-                        @foreach ($errors->all() as $error)
-                            <li>{{ $error }}</li>
-                        @endforeach
-
-                    </ul>
-
-                </div>
-            @endif
-
-
-            {{-- FORM LOGIN --}}
-            <form method="POST"
-                  action="{{ route('login.attempt') }}"
-                  class="space-y-5">
-
-                @csrf
-
-
-                {{-- EMAIL --}}
-                <div>
-
-                    <label for="email"
-                           class="block text-sm
-                                  font-semibold mb-2">
-
-                        Email
-
-                    </label>
-
-                    <input
-                        type="email"
-                        name="email"
-                        id="email"
-                        value="{{ old('email') }}"
-                        placeholder="nama@email.com"
-                        required
-                        autofocus
-                        autocomplete="username"
-                        class="input-box">
-
-                </div>
-
-
-                {{-- PASSWORD --}}
-                <div>
-
-                    <label for="password"
-                           class="block text-sm
-                                  font-semibold mb-2">
-
-                        Password
-
-                    </label>
-
-                    <div class="relative">
-
-                        <input
-                            type="password"
-                            name="password"
-                            id="password"
-                            placeholder="Masukkan password"
-                            required
-                            autocomplete="current-password"
-                            class="input-box pr-24">
-
-                        <button
-                            type="button"
-                            id="togglePassword"
-                            class="absolute right-4
-                                   top-1/2 -translate-y-1/2
-                                   text-xs text-gray-500
-                                   font-medium">
-
-                            Tampilkan
-
-                        </button>
-
-                    </div>
-
-                </div>
-
-
-                {{-- INGAT SAYA --}}
-                <div>
-
-                    <label class="flex items-center gap-2
-                                  text-sm text-white/85
-                                  cursor-pointer">
-
-                        <input
-                            type="checkbox"
-                            name="remember"
-                            value="1"
-                            class="rounded border-gray-300
-                                   text-emerald-600
-                                   focus:ring-emerald-500">
-
-                        Ingat saya
-
-                    </label>
-
-                </div>
-
-
-                {{-- BUTTON LOGIN --}}
                 <button
-                    type="submit"
-                    class="btn-submit w-full
-                           rounded-xl py-3.5
-                           font-semibold text-sm">
-
-                    Masuk ke Sistem
-
+                    type="button"
+                    class="toggle-password"
+                    id="togglePassword"
+                >
+                    Lihat
                 </button>
 
-            </form>
-
-
-            {{-- DAFTAR --}}
-            <div class="mt-6 pt-5
-                        border-t border-white/15
-                        text-center text-sm
-                        text-white/80">
-
-                Belum memiliki akun?
-
-                <a href="{{ url('/register') }}"
-                   class="font-semibold
-                          text-emerald-100
-                          hover:text-white">
-
-                    Daftar akun
-
-                </a>
-
             </div>
 
         </div>
 
+        {{-- INGAT SAYA --}}
+        <label class="remember">
 
-        {{-- FOOTER --}}
-        <div class="mt-7 text-center
-                    text-xs text-white/60
-                    leading-relaxed">
+            <input
+                type="checkbox"
+                name="remember"
+                value="1"
+            >
 
-            &copy; {{ date('Y') }} Puskesmas Seroja
-            <br>
-            Sistem Informasi Manajemen Pegawai
+            Ingat saya
 
-        </div>
+        </label>
+
+        {{-- TOMBOL MASUK --}}
+        <button type="submit" class="btn-login">
+            Masuk ke Sistem
+        </button>
+
+    </form>
+
+    {{-- LINK DAFTAR --}}
+    <div class="footer">
+
+        Belum memiliki akun?
+
+        <a href="{{ url('/register') }}">
+            Daftar akun
+        </a>
 
     </div>
 
 </div>
-
 
 {{-- TAMPILKAN / SEMBUNYIKAN PASSWORD --}}
 <script>
     document.getElementById('togglePassword')
         .addEventListener('click', function () {
 
-            const password =
-                document.getElementById('password');
+            const password = document.getElementById('password');
 
             if (password.type === 'password') {
                 password.type = 'text';
                 this.textContent = 'Sembunyikan';
             } else {
                 password.type = 'password';
-                this.textContent = 'Tampilkan';
+                this.textContent = 'Lihat';
             }
+
         });
 </script>
 
