@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Laporan Bulanan')
+@section('title', 'Laporan Administrasi Pegawai')
 @section('content')
 @php $qs = request()->query(); @endphp
 <form method="GET" class="bg-white rounded-2xl border border-gray-100 shadow-sm p-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 items-end">

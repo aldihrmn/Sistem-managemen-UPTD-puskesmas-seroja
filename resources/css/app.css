@@ -4,6 +4,452 @@
 @source '../../storage/framework/views/*.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
+        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Noto Color Emoji';
+}
+
+/* ==========================================
+   MODERN HEALTHCARE - PUSKESMAS SEROJA
+   Emerald - Teal - Mint - Slate
+========================================== */
+
+:root {
+    --primary: #047857;
+    --primary-dark: #065f46;
+    --primary-light: #d1fae5;
+    --teal: #0f766e;
+    --background: #f1f5f9;
+    --surface: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+}
+
+/* BACKGROUND UTAMA */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background:
+        radial-gradient(ellipse at 0% 0%, rgba(167,243,208,.22), transparent 35%),
+        radial-gradient(ellipse at 100% 100%, rgba(153,246,228,.15), transparent 35%),
+        var(--background) !important;
+    color: var(--text);
+    font-family: var(--font-sans);
+}
+
+/* ==========================================
+   SIDEBAR
+========================================== */
+
+#sidebar {
+    background: linear-gradient(
+        180deg,
+        #064e3b 0%,
+        #065f46 50%,
+        #047857 100%
+    ) !important;
+
+    border-right: none !important;
+    box-shadow: 8px 0 30px rgba(6,78,59,.12);
+}
+
+/* HEADER SIDEBAR */
+
+#sidebar > div:first-child {
+    border-bottom: 1px solid rgba(255,255,255,.13) !important;
+}
+
+#sidebar > div:first-child h2 {
+    color: #ffffff !important;
+}
+
+#sidebar > div:first-child p {
+    color: #a7f3d0 !important;
+}
+
+/* LOGO ASLI TETAP */
+
+#sidebar > div:first-child img {
+    object-fit: contain;
+}
+
+/* JUDUL MENU */
+
+#sidebar nav > p {
+    color: #a7f3d0 !important;
+    letter-spacing: .14em;
+}
+
+/* MENU SIDEBAR */
+
+#sidebar nav a {
+    color: #d1fae5 !important;
+    border: 1px solid transparent;
+    border-radius: 14px !important;
+    margin-bottom: 5px;
+    transition: all .25s ease;
+}
+
+#sidebar nav a:hover {
+    background: rgba(255,255,255,.13) !important;
+    color: #ffffff !important;
+    transform: translateX(3px);
+}
+
+/* IKON MENU */
+
+#sidebar nav a span:first-child {
+    background: rgba(255,255,255,.12) !important;
+    color: #d1fae5 !important;
+    border-radius: 12px !important;
+}
+
+/* MENU AKTIF */
+
+#sidebar nav a.bg-emerald-50 {
+    background: rgba(255,255,255,.17) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255,255,255,.18) !important;
+    box-shadow: 0 5px 18px rgba(0,0,0,.08);
+}
+
+#sidebar nav a.bg-emerald-50 span:first-child {
+    background: #a7f3d0 !important;
+    color: #065f46 !important;
+}
+
+/* BADGE SIDEBAR */
+
+#sidebar nav a > span.bg-amber-100 {
+    background: #fef3c7 !important;
+    color: #92400e !important;
+}
+
+/* FOOTER SIDEBAR */
+
+#sidebar > div:last-child {
+    border-top: 1px solid rgba(255,255,255,.15) !important;
+}
+
+#sidebar > div:last-child > div {
+    background: rgba(255,255,255,.12) !important;
+    border: 1px solid rgba(255,255,255,.12);
+    backdrop-filter: blur(12px);
+}
+
+#sidebar > div:last-child p {
+    color: #d1fae5 !important;
+}
+
+#sidebar > div:last-child p.text-emerald-800 {
+    color: #ffffff !important;
+}
+
+/* ==========================================
+   NAVBAR
+========================================== */
+
+#sidebar ~ div header {
+    background: rgba(255,255,255,.90) !important;
+    border-bottom: 1px solid rgba(226,232,240,.8) !important;
+    box-shadow: 0 4px 20px rgba(15,23,42,.045);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+#sidebar ~ div header h1 {
+    color: #1e293b !important;
+    font-weight: 700;
+}
+
+#sidebar ~ div header p {
+    color: #64748b !important;
+}
+
+/* TOMBOL NOTIFIKASI */
+
+#sidebar ~ div header a {
+    transition: all .25s ease;
+}
+
+#sidebar ~ div header a:hover {
+    transform: translateY(-2px);
+}
+
+/* PROFIL PENGGUNA */
+
+#sidebar ~ div header details summary {
+    transition: all .2s ease;
+}
+
+#sidebar ~ div header details summary:hover {
+    opacity: .85;
+}
+
+#sidebar ~ div header details > div {
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 15px 40px rgba(15,23,42,.12);
+    border-radius: 18px;
+}
+
+/* ==========================================
+   MAIN CONTENT
+========================================== */
+
+#sidebar ~ div main {
+    min-height: calc(100vh - 80px);
+    padding: 28px !important;
+}
+
+/* JUDUL HALAMAN */
+
+#sidebar ~ div main h1,
+#sidebar ~ div main h2 {
+    letter-spacing: -.025em;
+}
+
+/* ==========================================
+   KARTU DAN PANEL
+========================================== */
+
+#sidebar ~ div main .bg-white {
+    border-color: #e2e8f0;
+    box-shadow: 0 5px 20px rgba(15,23,42,.045);
+    transition: box-shadow .25s ease, border-color .25s ease;
+}
+
+#sidebar ~ div main .bg-white.rounded-xl,
+#sidebar ~ div main .bg-white.rounded-2xl,
+#sidebar ~ div main .bg-white.rounded-3xl {
+    border-radius: 20px;
+}
+
+#sidebar ~ div main .bg-white.shadow-sm:hover {
+    box-shadow: 0 10px 28px rgba(15,23,42,.075);
+}
+
+/* ==========================================
+   TOMBOL
+========================================== */
+
+#sidebar ~ div main button,
+#sidebar ~ div main a {
+    transition: all .2s ease;
+}
+
+#sidebar ~ div main button {
+    cursor: pointer;
+}
+
+#sidebar ~ div main button:active {
+    transform: scale(.98);
+}
+
+/* TOMBOL HIJAU */
+
+#sidebar ~ div main button.bg-emerald-600,
+#sidebar ~ div main a.bg-emerald-600 {
+    background: linear-gradient(135deg,#059669,#047857) !important;
+    box-shadow: 0 4px 12px rgba(4,120,87,.16);
+}
+
+#sidebar ~ div main button.bg-emerald-600:hover,
+#sidebar ~ div main a.bg-emerald-600:hover {
+    background: linear-gradient(135deg,#047857,#065f46) !important;
+    box-shadow: 0 7px 18px rgba(4,120,87,.23);
+}
+
+/* ==========================================
+   FORM INPUT
+========================================== */
+
+#sidebar ~ div main input,
+#sidebar ~ div main select,
+#sidebar ~ div main textarea {
+    border-radius: 12px;
+    border-color: #cbd5e1;
+    transition: all .2s ease;
+}
+
+#sidebar ~ div main input:focus,
+#sidebar ~ div main select:focus,
+#sidebar ~ div main textarea:focus {
+    border-color: #10b981 !important;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(16,185,129,.12);
+}
+
+/* LABEL */
+
+#sidebar ~ div main label {
+    color: #334155;
+    font-weight: 600;
+}
+
+/* ==========================================
+   TABEL
+========================================== */
+
+#sidebar ~ div main table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+#sidebar ~ div main table thead {
+    background: #f0fdf4;
+}
+
+#sidebar ~ div main table thead th {
+    color: #065f46;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: .035em;
+    text-transform: uppercase;
+    padding: 15px 16px;
+    border-bottom: 1px solid #d1fae5;
+}
+
+#sidebar ~ div main table tbody td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #f1f5f9;
+    color: #475569;
+    font-size: 13px;
+}
+
+#sidebar ~ div main table tbody tr {
+    transition: background .2s ease;
+}
+
+#sidebar ~ div main table tbody tr:hover {
+    background: #f0fdf4;
+}
+
+#sidebar ~ div main table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ==========================================
+   BADGE STATUS
+========================================== */
+
+#sidebar ~ div main .bg-emerald-50 {
+    color: #047857;
+}
+
+#sidebar ~ div main .bg-amber-50 {
+    color: #b45309;
+}
+
+#sidebar ~ div main .bg-red-50 {
+    color: #b91c1c;
+}
+
+#sidebar ~ div main .bg-blue-50 {
+    color: #1d4ed8;
+}
+
+/* ==========================================
+   NOTIFIKASI DAN ALERT
+========================================== */
+
+#sidebar ~ div main .border-emerald-100 {
+    border-color: #a7f3d0;
+}
+
+#sidebar ~ div main .border-red-100 {
+    border-color: #fecaca;
+}
+
+/* ==========================================
+   PAGINATION
+========================================== */
+
+#sidebar ~ div main nav[role="navigation"] a,
+#sidebar ~ div main nav[role="navigation"] span {
+    border-radius: 9px;
+}
+
+/* ==========================================
+   SCROLLBAR
+========================================== */
+
+#sidebar nav::-webkit-scrollbar {
+    width: 5px;
+}
+
+#sidebar nav::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,.25);
+    border-radius: 20px;
+}
+
+body::-webkit-scrollbar {
+    width: 8px;
+}
+
+body::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+body::-webkit-scrollbar-thumb {
+    background: #94a3b8;
+    border-radius: 20px;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 1023px) {
+    #sidebar ~ div main {
+        padding: 20px !important;
+    }
+}
+
+@media (max-width: 640px) {
+    #sidebar ~ div main {
+        padding: 15px !important;
+    }
+
+    #sidebar {
+        box-shadow: 15px 0 45px rgba(0,0,0,.18);
+    }
+
+    #sidebar ~ div main table {
+        min-width: 650px;
+    }
+}
+
+/* ==========================================
+   ANIMASI HALUS
+========================================== */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#sidebar ~ div main {
+    animation: fadeInUp .35s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
 }

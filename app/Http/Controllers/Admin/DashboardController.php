@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\ActivityLog;
 use App\Models\Announcement;
-use App\Models\AttendanceRecord;
 use App\Models\Department;
 use App\Models\Employee;
 use App\Models\EmployeeSchedule;
@@ -17,32 +16,90 @@ class DashboardController extends Controller
     {
         $today = today();
 
-        $attendance = AttendanceRecord::whereDate('work_date', $today)
-            ->selectRaw('status, count(*) as total')->groupBy('status')->pluck('total', 'status');
+        // Total seluruh pegawai
+        $totalEmployees = Employee::count();
 
+        // Total pegawai aktif
+        $activeEmployees = Employee::where('is_active', true)->count();
+
+        // Jumlah pegawai yang memiliki jadwal hari ini
+        $scheduledToday = EmployeeSchedule::whereDate('work_date', $today)
+            ->where('status', 'aktif')
+            ->distinct()
+            ->count('employee_id');
+
+        // Jumlah pengajuan jadwal yang menunggu
+        $pendingRequests = ScheduleRequest::where('status', 'menunggu')
+            ->count();
+
+        // Data unit kerja dan jumlah pegawai aktif
+        $departments = Department::withCount([
+            'employees' => function ($query) {
+                $query->where('is_active', true);
+            }
+        ])
+            ->orderBy('name')
+            ->get();
+
+        // Jadwal pegawai hari ini
+        $todaySchedules = EmployeeSchedule::with([
+            'employee.department',
+            'shift'
+        ])
+            ->whereDate('work_date', $today)
+            ->where('status', 'aktif')
+            ->orderBy('start_time')
+            ->limit(10)
+            ->get();
+
+        // Pengajuan jadwal terbaru
+        $latestRequests = ScheduleRequest::with('employee')
+            ->latest()
+            ->limit(5)
+            ->get();
+
+        // Pengumuman terbaru
+        $announcements = Announcement::whereNotNull('published_at')
+            ->where('published_at', '<=', now())
+            ->latest('published_at')
+            ->limit(3)
+            ->get();
+
+        // Riwayat aktivitas terbaru
+        $activities = ActivityLog::with('user')
+            ->latest()
+            ->limit(6)
+            ->get();
+
+        // Grafik jumlah jadwal dalam 6 bulan terakhir
         $chart = collect(range(5, 0))->map(function ($i) {
-            $m = now()->startOfMonth()->subMonths($i);
+
+            $month = now()->startOfMonth()->subMonths($i);
+
+            $count = EmployeeSchedule::whereBetween('work_date', [
+                $month->toDateString(),
+                $month->copy()->endOfMonth()->toDateString()
+            ])
+                ->where('status', 'aktif')
+                ->count();
+
             return [
-                'label' => $m->translatedFormat('M'),
-                'count' => AttendanceRecord::whereBetween('work_date', [$m->toDateString(), $m->copy()->endOfMonth()->toDateString()])
-                    ->whereIn('status', ['hadir', 'terlambat'])->count(),
+                'label' => $month->translatedFormat('M'),
+                'count' => $count,
             ];
         });
 
         return view('admin.dashboard', [
-            'totalEmployees' => Employee::count(),
-            'activeEmployees' => Employee::where('is_active', true)->count(),
-            'departments' => Department::withCount(['employees' => fn ($q) => $q->where('is_active', true)])->orderBy('name')->get(),
-            'scheduledToday' => EmployeeSchedule::whereDate('work_date', $today)->where('status', 'aktif')->distinct()->count('employee_id'),
-            'attendance' => $attendance,
-            'pendingRequests' => ScheduleRequest::where('status', 'menunggu')->count(),
-            'todaySchedules' => EmployeeSchedule::with(['employee.department', 'shift'])
-                ->whereDate('work_date', $today)->where('status', 'aktif')->orderBy('start_time')->limit(10)->get(),
-            'latestRequests' => ScheduleRequest::with('employee')->latest()->limit(5)->get(),
-            'announcements' => Announcement::whereNotNull('published_at')->where('published_at', '<=', now())
-                ->latest('published_at')->limit(3)->get(),
-            'activities' => ActivityLog::with('user')->latest()->limit(6)->get(),
+            'totalEmployees' => $totalEmployees,
+            'activeEmployees' => $activeEmployees,
+            'scheduledToday' => $scheduledToday,
+            'pendingRequests' => $pendingRequests,
+            'todaySchedules' => $todaySchedules,
             'chart' => $chart,
+            'departments' => $departments,
+            'latestRequests' => $latestRequests,
+            'activities' => $activities,
+            'announcements' => $announcements,
         ]);
     }
 }
